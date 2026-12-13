@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Generator 4.0</title>
+<meta name="claude:search" content="Product landing page for IR Generator 4.0, a VST3 MIDI generator for psytrance and techno by IR Sound Studio. Visitors watch the product video, browse plugin screenshots and features, read an FAQ, and click through to buy on Gumroad. Dark studio look with silver panels and a glowing teal LED title.">
+<meta name="description" content="IR Generator 4.0: a VST3 MIDI generator for psytrance, goa, techno, melodic techno and progressive house. Bass, leads, arps, chords and pads in one click, built on the DNA of Invisible Reality. 7-day free trial.">
+<meta property="og:title" content="IR Generator 4.0 by IR Sound Studio">
+<meta property="og:description" content="Psytrance and techno MIDI parts in one click. Built on the DNA of Invisible Reality. 7-day free trial.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05080b;--bg2:#0a1116;--ink:#e6edf3;--dim:#9aa8b4;--teal:#3ee6d2;--teal2:#7df7e8;--deep:#0c2a28;--line:rgba(160,180,195,.18);--silver:linear-gradient(160deg,#f4f6f8 0%,#9aa1aa 22%,#e9ecef 45%,#6c737c 70%,#d5d9de 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:var(--teal2)}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.led{color:var(--teal2);text-shadow:0 0 2px #fff,0 0 12px rgba(62,230,210,.9),0 0 34px rgba(62,230,210,.55),0 0 80px rgba(62,230,210,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:10px;font:700 16px "Chakra Petch",sans-serif;letter-spacing:.04em;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.buy{background:linear-gradient(180deg,#6ff3e3,#1fa596);color:#03201d;box-shadow:inset 0 1px 0 #d4fffa,0 0 28px rgba(62,230,210,.45)}
+.ghost{color:var(--ink);border:1.5px solid rgba(220,230,238,.45);background:rgba(255,255,255,.04)}
+.shot{border-radius:14px;box-shadow:0 0 0 1.5px rgba(220,228,236,.45),0 0 60px rgba(62,230,210,.18),0 30px 60px rgba(0,0,0,.6)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#d9dde2,#a9b0b8);box-shadow:0 1px 0 #fff inset,0 6px 20px rgba(0,0,0,.5)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+nav .logo{height:42px;border-radius:6px;box-shadow:0 0 0 2px #5d646c}
+nav .links{display:flex;gap:22px;margin-left:auto}
+nav .links a{color:#1c2228;text-decoration:none;font:600 15px "Chakra Petch",sans-serif;letter-spacing:.04em}
+nav .btn{min-height:42px;padding:8px 18px}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:64px 0 72px;background:radial-gradient(900px 600px at 78% 40%,rgba(40,210,190,.22),transparent 70%),radial-gradient(700px 500px at 0 0,rgba(130,145,165,.18),transparent 70%),linear-gradient(180deg,#081016,#05080b)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(62,230,210,.10) 1.2px,transparent 1.8px);background-size:18px 18px;-webkit-mask-image:radial-gradient(ellipse at 70% 45%,#000 15%,transparent 70%);mask-image:radial-gradient(ellipse at 70% 45%,#000 15%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.badge{width:250px;border-radius:16px;padding:7px;background:var(--silver);box-shadow:0 14px 40px rgba(0,0,0,.7)}
+.badge div{border-radius:11px;background:#000;overflow:hidden}
+.badge p{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:0 0 10px;font:600 9px "Chakra Petch";letter-spacing:.3em;color:#cfd6de}
+.badge p img{width:170px}
+.kicker{margin-top:34px;font:600 15px "Chakra Petch";letter-spacing:.2em;color:#b9c3ce}
+.hero h1{font-size:clamp(40px,4.7vw,66px);letter-spacing:.03em;margin:10px 0 18px;white-space:nowrap}
+.hero .lead{font-size:20px;color:#dfe6ee;max-width:480px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.small{font-size:14px;color:var(--dim)}
+.vid{position:relative}
+.vid video{width:100%;border-radius:14px;box-shadow:0 0 0 1.5px rgba(220,228,236,.5),0 0 90px rgba(62,230,210,.3),0 40px 80px rgba(0,0,0,.8)}
+.snd{position:absolute;right:14px;bottom:14px;min-height:44px;padding:8px 14px;border:0;border-radius:8px;background:rgba(3,10,12,.8);color:var(--teal2);font:600 14px "Chakra Petch";cursor:pointer;box-shadow:0 0 0 1px rgba(62,230,210,.5)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{white-space:normal}}
+
+/* stats strip */
+.stats{background:var(--silver);color:#11161b}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));text-align:center;padding:22px 20px}
+.stats b{display:block;font:700 38px "Chakra Petch";line-height:1}
+.stats span{font:600 13px Inter;color:#39424c}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+
+section{padding:90px 0}
+.alt{background:var(--bg2)}
+.intro{max-width:760px;margin-bottom:40px}
+.intro p{color:var(--dim);font-size:18px;margin-top:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.split.rev>:first-child{order:2}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split.rev>:first-child{order:0}}
+ul.ticks{list-style:none;padding:0;margin:18px 0 0}
+ul.ticks li{position:relative;padding-left:26px;margin-bottom:10px}
+ul.ticks li:before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+ul.ticks b{color:#fff}
+
+/* parts */
+.parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:34px}
+.part{border-radius:12px;padding:18px 14px;background:linear-gradient(180deg,#eef1f4,#aab1b9);color:#101418;box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(0,0,0,.5)}
+.part:first-child{background:linear-gradient(180deg,#6ff3e3,#1fa596);color:#03201d}
+.part b{display:block;font:700 20px "Chakra Petch"}
+.part span{font-size:13.5px;line-height:1.35;display:block;margin-top:6px}
+@media(max-width:900px){.parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* dna */
+.dna{background:radial-gradient(800px 500px at 20% 50%,rgba(62,230,210,.14),transparent 70%),var(--bg)}
+.dna .mark{width:min(520px,100%);filter:drop-shadow(0 0 18px rgba(62,230,210,.55));margin:8px 0 24px}
+.songs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.songs span{font:500 13.5px "JetBrains Mono";padding:6px 10px;border-radius:6px;background:var(--deep);color:var(--teal2);border:1px solid rgba(62,230,210,.35)}
+
+/* gallery */
+.reelrow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}
+.phone{border-radius:28px;padding:10px;background:var(--silver);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.phone video{border-radius:20px;width:100%;background:#000}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
+.gal img{flex:0 0 min(300px,78%);scroll-snap-align:start;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.galnav{display:flex;gap:10px}
+.galnav button{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#101820;color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:760px){.reelrow{grid-template-columns:minmax(0,1fr)}.phone{max-width:320px;margin:0 auto}}
+
+/* daws */
+.daws{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.daws span{padding:8px 14px;border-radius:8px;background:#121b22;border:1px solid var(--line);font:600 15px "Chakra Petch"}
+
+/* pricing */
+.price{background:linear-gradient(180deg,#0a1116,#061012)}
+.card{max-width:620px;margin:0 auto;border-radius:20px;padding:10px;background:var(--silver);box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 80px rgba(62,230,210,.15)}
+.card>div{border-radius:14px;background:linear-gradient(180deg,#0c1419,#070b0e);padding:36px 34px;text-align:center}
+.amount{font:700 76px "Chakra Petch";line-height:1;margin:14px 0 4px}
+.amount small{font-size:22px;color:var(--dim);font-weight:600}
+.card ul.ticks{text-align:left;max-width:420px;margin:24px auto}
+.card .btn{width:100%;margin-top:8px}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font:600 18px "Chakra Petch"}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--teal)}
+details[open] summary:after{content:"–"}
+details p{color:#c9d3dc;max-width:820px}
+
+footer{background:#030507;padding:48px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#top" aria-label="IR Sound Studio home"><img class="logo" src="irss-logo.jpg" alt="IR Sound Studio"></a>
+  <div class="links"><a href="#features">Features</a><a href="#dna">IR DNA</a><a href="#reel">Reel</a><a href="#price">Price</a><a href="#faq">FAQ</a></div>
+  <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Get it · $39</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="badge"><div><img src="irss-logo.jpg" alt="IR Sound Studio"><p><span>BY</span><img src="ir-wordmark.png" alt="Invisible Reality"></p></div></div>
+    <div class="kicker">VST3 MIDI GENERATOR · WINDOWS</div>
+    <h1 class="led">IR GENERATOR</h1>
+    <p class="lead">Psytrance and techno parts in one click: rolling bass, goa leads, arps, chords and pads, in key and in time, built on the DNA of Invisible Reality.</p>
+    <div class="cta">
+      <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Buy now · $39</a>
+      <a class="btn ghost" href="#trial">7-day free trial</a>
+    </div>
+    <p class="small">Version 4.0 · any VST3 host on Windows 10 / 11 · one licence, 3 computers</p>
+  </div>
+  <div class="vid">
+    <video id="hv" src="hero.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="IR Generator 4.0 product video"></video>
+    <button class="snd" id="snd" type="button">Sound on</button>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap">
+  <div><b>6</b><span>parts</span></div>
+  <div><b>14</b><span>styles</span></div>
+  <div><b>184</b><span>presets</span></div>
+  <div><b>61</b><span>preview sounds</span></div>
+  <div><b>32</b><span>bars per idea</span></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <div class="intro">
+    <h2>Every part of the track, in your key</h2>
+    <p>Pick a part, a style and a key. Press GENERATE for a new idea in the same vibe, RANDOM for a bigger jump, then drag the MIDI onto your synth.</p>
+  </div>
+  <img class="shot" src="ui-main.webp" alt="IR Generator 4.0 GENERATOR tab with a goa lead in the LCD piano roll" loading="lazy">
+  <div class="parts" id="parts"></div>
+</div></section>
+
+<section class="alt"><div class="wrap split">
+  <div>
+    <h2>An LCD piano roll that tells you what fits</h2>
+    <p class="small" style="margin-top:12px">Edit every note on a dot-matrix roll.</p>
+    <ul class="ticks">
+      <li><b>FIT HARMONY and FIT PITCH</b> colour each note by how well it fits the chord and the line. Red means a note fits neither.</li>
+      <li><b>HARMONY ANSWER</b> adds a second voice in 26 styles: thirds, sixths, counter-lines, call and response.</li>
+      <li><b>EXT 32, HARM 32, STYLE 32</b> grow an 8-bar loop into a full 32-bar section that moves through the chords.</li>
+      <li>Shape knobs for complexity, swing, gate, accent, humanize, glide and DNA mix.</li>
+    </ul>
+  </div>
+  <img class="shot" src="ui-roll.webp" alt="Full-screen piano roll with FIT colours" loading="lazy">
+</div></section>
+
+<section class="dna" id="dna"><div class="wrap split rev">
+  <div>
+    <h2>Built on the DNA of</h2>
+    <img class="mark" src="ir-wordmark.png" alt="Invisible Reality">
+    <p>IR Generator is made by IR Sound Studio, the studio of the progressive psytrance act Invisible Reality. Its melodic engine learned bass, lead, arp and pad motifs part by part from their own tracks, so GENERATE writes new lines in that language, never copies.</p>
+    <ul class="ticks">
+      <li><b>17 IR SIGNATURE presets</b> at the top of the list, each one a part from a real Invisible Reality track.</li>
+      <li><b>DNA Source</b> picks one track or all of them; DNA Mix sets how strongly it shapes every style.</li>
+      <li><b>Teach it your own language:</b> drop your MIDI and STYLE DNA learns it, per style.</li>
+    </ul>
+    <div class="songs"><span>Shamans Are Coming</span><span>The Difference</span><span>Dream and Reality</span><span>Visibility</span><span>+ more</span></div>
+  </div>
+  <img class="shot" src="ui-presets.webp" alt="Preset list with IR SIGNATURE presets" loading="lazy">
+</div></section>
+
+<section class="alt"><div class="wrap split">
+  <div>
+    <h2>Bring your own ideas</h2>
+    <ul class="ticks">
+      <li><b>SOURCE tab:</b> drop MIDI or audio, convert audio to MIDI, then conform, harmonize, continue or vary it.</li>
+      <li><b>MATCH IT</b> writes pads, chords, arps and rolling bass that fit your melody.</li>
+      <li><b>PROMPT STUDIO:</b> describe a riff in words and get 4 variations. Free AI engines by default, your own keys stay encrypted on your PC.</li>
+      <li><b>AI SOURCES:</b> find, TEST and add extra MIDI engines. Only sources that pass a real test can join.</li>
+    </ul>
+  </div>
+  <img class="shot" src="ui-source.webp" alt="SOURCE tab with converted MIDI and the tools" loading="lazy">
+</div></section>
+
+<section id="reel"><div class="wrap reelrow">
+  <div class="phone"><video src="reel.mp4" poster="reel-poster.jpg" controls playsinline preload="none" aria-label="IR Generator 4.0 launch reel"></video></div>
+  <div>
+    <h2>The 4.0 launch reel</h2>
+    <p class="small" style="margin:12px 0 22px">Music made with IR Generator parts, at 140 BPM.</p>
+    <div class="gal" id="gal"></div>
+    <div class="galnav"><button type="button" id="gp" aria-label="Previous picture">‹</button><button type="button" id="gn" aria-label="Next picture">›</button></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap split rev">
+  <div>
+    <h2>Works in any Windows VST3 host</h2>
+    <p style="margin-top:14px">Drag the MIDI strip straight onto a track: it works everywhere. Or send MIDI live from the plugin into your own synths. The manual shows the routing for each DAW step by step.</p>
+    <div class="daws"><span>Ableton Live</span><span>FL Studio</span><span>Cubase</span><span>Studio One</span><span>Bitwig</span><span>Reaper</span></div>
+  </div>
+  <img class="shot" src="ui-play.webp" alt="PLAY and EXPORT panel with GENERATE, RANDOM and DRAG MIDI" loading="lazy" style="max-width:520px;margin:0 auto">
+</div></section>
+
+<section class="price" id="price"><div class="wrap">
+  <div class="card"><div>
+    <div class="kicker" style="margin:0">IR GENERATOR 4.0</div>
+    <div class="amount">$39 <small>one-time</small></div>
+    <p class="small">Prices on Gumroad include any local sales tax or VAT.</p>
+    <ul class="ticks">
+      <li id="trial"><b>7-day full trial</b> from the first launch, every feature unlocked.</li>
+      <li>One licence key, <b>up to 3 of your computers</b>.</li>
+      <li>Activate once online, then it works offline.</li>
+      <li><b>Free 4.x updates</b>, with an UPDATE badge inside the plugin.</li>
+      <li>English PDF manual with per-DAW setup and genre tips.</li>
+    </ul>
+    <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Buy on Gumroad</a>
+    <p class="small" style="margin-top:14px">Secure checkout by Gumroad: cards and PayPal.</p>
+  </div></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 style="margin-bottom:24px">Questions</h2>
+  <div id="faqs"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="row"><img src="irss-logo.jpg" alt="IR Sound Studio" style="height:52px;border-radius:6px"><a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Get IR Generator · $39</a></div>
+  <div>© 2026 IR Sound Studio by Invisible Reality. VST® is a registered trademark of Steinberg Media Technologies GmbH. Windows is a trademark of Microsoft Corporation. Other product names are trademarks of their owners and are used only to describe compatibility.</div>
+</div></footer>
+
+<script src="https://gumroad.com/js/gumroad.js" async></script>
+<script>
+{
+const parts=[["Bass","Rolling KBBB, offbeat and galloping lines"],["Lead","Goa and prog hooks, call and response"],["Arp","16ths, dotted 8ths, pedal and polyrhythm"],["Chords","Stabs, gated 16ths, sus2 and add9 colours"],["Pad","Long chords for breakdowns"],["Counter","A harmony line that answers the lead"]];
+document.getElementById('parts').innerHTML=parts.map(([b,s])=>`<div class="part"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const gal=[["slide1-signature","IR SIGNATURE presets"],["slide2-lcd","LCD piano roll"],["slide3-sounds","New sounds"],["slide4-anydaw","Any DAW"],["post-main","IR Generator 4.0"]];
+const g=document.getElementById('gal');
+g.innerHTML=gal.map(([f,a])=>`<img src="${f}.webp" alt="${a}" loading="lazy">`).join('');
+const step=d=>{const w=g.querySelector('img').getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('gp').onclick=()=>step(-1);document.getElementById('gn').onclick=()=>step(1);
+g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const faq=[
+["Which DAWs does it work in?","Any DAW that loads VST3 instruments on Windows 10 or 11 (64-bit): Ableton Live, FL Studio, Cubase, Studio One, Bitwig, Reaper and others. Dragging MIDI onto a track works in all of them. Live MIDI out to your synths depends on how your DAW routes plugin MIDI; the manual covers each one."],
+["Is there a Mac version?","Not yet. IR Generator 4.0 is Windows only."],
+["How does the trial work?","Every feature works for 7 days from the first launch. After that your projects still open, but the plugin stays silent until you activate it with a licence key."],
+["How do I activate?","After you buy, Gumroad shows your licence key and e-mails it to you. Click the badge at the top of the plugin, paste the key and press ACTIVATE. It needs the internet once; after that it works offline."],
+["How many computers can I use?","One key activates IR Generator on up to 3 of your own computers, for example a studio PC and a laptop."],
+["Can I use the MIDI in my releases?","Yes. The MIDI you make with IR Generator is yours to use in your music, commercially too, with no credit needed."],
+["Do I need AI or an account to use it?","No. GENERATE, RANDOM, the editor and SOURCE run fully inside the plugin. PROMPT STUDIO is optional and uses free AI engines by default."],
+["How do updates work?","When a new version is out, an UPDATE badge appears in the plugin and the new file is waiting in your Gumroad library. Updates within version 4 are free."]];
+document.getElementById('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const v=document.getElementById('hv'),b=document.getElementById('snd');
+v.addEventListener('loadedmetadata',()=>{if(v.currentTime<1)v.currentTime=3.43},{once:true});
+b.onclick=()=>{v.muted=!v.muted;b.textContent=v.muted?'Sound on':'Sound off';if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+}
+</script>
+</body>
+</html>
