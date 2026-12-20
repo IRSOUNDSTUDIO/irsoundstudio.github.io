@@ -96,14 +96,14 @@ ul.ticks b{color:#fff}
 .songs span{font:500 13.5px "JetBrains Mono";padding:6px 10px;border-radius:6px;background:var(--deep);color:var(--teal2);border:1px solid rgba(62,230,210,.35)}
 
 /* gallery */
-.reelrow{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}
-.phone{border-radius:28px;padding:10px;background:var(--silver);box-shadow:0 30px 60px rgba(0,0,0,.7)}
-.phone video{border-radius:20px;width:100%;background:#000}
+.reelrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.phone{border-radius:18px;padding:6px;background:var(--silver);box-shadow:0 30px 60px rgba(0,0,0,.7)}
+.phone video{display:block;border-radius:13px;width:100%;aspect-ratio:16/9;background:#000}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
 .gal img{flex:0 0 min(300px,78%);scroll-snap-align:start;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
 .galnav{display:flex;gap:10px}
 .galnav button{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#101820;color:var(--ink);font-size:20px;cursor:pointer}
-@media(max-width:760px){.reelrow{grid-template-columns:minmax(0,1fr)}.phone{max-width:320px;margin:0 auto}}
+@media(max-width:760px){.reelrow{grid-template-columns:minmax(0,1fr)}}
 
 /* daws */
 .daws{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
@@ -136,7 +136,7 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 
 <nav><div class="wrap">
   <a href="#top" aria-label="IR Sound Studio home"><img class="logo" src="irss-logo.jpg" alt="IR Sound Studio"></a>
-  <div class="links"><a href="#features">Features</a><a href="#dna">IR DNA</a><a href="#reel">Reel</a><a href="#price">Price</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#dna">IR DNA</a><a href="#reel">Video</a><a href="#price">Price</a><a href="#faq">FAQ</a></div>
   <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Get it · <s>$39</s> $25</a>
 </div></nav>
 
@@ -258,10 +258,10 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 </div></section>
 
 <section id="reel"><div class="wrap reelrow">
-  <div class="phone"><video src="reel.mp4" poster="reel-poster.jpg" controls playsinline preload="none" aria-label="IR Generator 4 reel"></video></div>
+  <div class="phone"><video src="reel.mp4" poster="reel-poster.jpg" controls playsinline preload="none" aria-label="IR Generator 4, every feature"></video></div>
   <div>
     <h2>Every feature in 90 seconds</h2>
-    <p class="small" style="margin:12px 0 22px">The IR Generator 4 reel, with music made from its own parts at 140 BPM.</p>
+    <p class="small" style="margin:12px 0 22px">The IR Generator 4 video, with music made from its own parts at 140 BPM.</p>
     <div class="gal" id="gal"></div>
     <div class="galnav"><button type="button" id="gp" aria-label="Previous picture">‹</button><button type="button" id="gn" aria-label="Next picture">›</button></div>
   </div>
