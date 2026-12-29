@@ -105,6 +105,19 @@ ul.ticks b{color:#fff}
 .galnav button{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#101820;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:760px){.reelrow{grid-template-columns:minmax(0,1fr)}}
 
+/* gift + lessons */
+.gift{background:radial-gradient(800px 420px at 80% 50%,rgba(255,95,210,.16),transparent 70%),var(--bg2)}
+.gift .tag{display:inline-block;margin-bottom:14px;padding:6px 14px;border-radius:30px;background:#ff5fd2;color:#25001b;font:700 14px "Chakra Petch";letter-spacing:.12em}
+.gift .shot{max-width:400px;margin:0 auto}
+.less{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:28px;align-items:start}
+.less video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;box-shadow:0 0 0 1.5px rgba(220,228,236,.45),0 0 60px rgba(62,230,210,.18)}
+.lessons{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lessons button{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#101820;color:var(--ink);font:600 15.5px "Chakra Petch",sans-serif;text-align:left;cursor:pointer}
+.lessons button i{font-style:normal;color:var(--teal);min-width:20px}
+.lessons button[aria-current=true]{background:linear-gradient(180deg,#6ff3e3,#1fa596);color:#03201d;border-color:transparent}
+.lessons button[aria-current=true] i{color:#03201d}
+@media(max-width:860px){.less{grid-template-columns:minmax(0,1fr)}}
+
 /* daws */
 .daws{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .daws span{padding:8px 14px;border-radius:8px;background:#121b22;border:1px solid var(--line);font:600 15px "Chakra Petch"}
@@ -136,7 +149,7 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 
 <nav><div class="wrap">
   <a href="#top" aria-label="IR Sound Studio home"><img class="logo" src="irss-logo.jpg" alt="IR Sound Studio"></a>
-  <div class="links"><a href="#features">Features</a><a href="#dna">IR DNA</a><a href="#reel">Video</a><a href="#price">Price</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#dna">IR DNA</a><a href="#reel">Video</a><a href="#lessons">Lessons</a><a href="#price">Price</a><a href="#faq">FAQ</a></div>
   <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Get it · <s>$39</s> $25</a>
 </div></nav>
 
@@ -268,7 +281,32 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
   </div>
 </div></section>
 
-<section class="alt"><div class="wrap split rev">
+<section class="alt" id="lessons"><div class="wrap">
+  <div class="intro">
+    <h2>Learn it in short lessons</h2>
+    <p>Eleven lessons, each under a minute, with a voice and captions. From dragging your first part to a whole track.</p>
+  </div>
+  <div class="less">
+    <video id="lv" src="tut-01-drag-or-play-live.mp4" poster="tut-poster.jpg" controls playsinline preload="none" aria-label="IR Generator 4 lesson"></video>
+    <ol class="lessons" id="ll"></ol>
+  </div>
+</div></section>
+
+<section class="gift" id="gift"><div class="wrap split">
+  <div>
+    <span class="tag">NEW YEAR GIFT</span>
+    <h2>The KITs MIDI Pack, on us</h2>
+    <p style="margin-top:14px">Included with IR Generator at no extra cost: eight kits, each with a matching Bass, Lead, Arp, Pad and Counter in the same key and chords.</p>
+    <ul class="ticks">
+      <li><b>MIDI files</b> for every part, one file with all five, and a short audio demo of each kit.</li>
+      <li><b>Any DAW, any synth:</b> drag them in and put your own sounds on them.</li>
+      <li><b>Night Psy, Melodic Psy, Prog Psy, Neo Goa, Techno, Dark / Forest and Garage.</b></li>
+    </ul>
+  </div>
+  <img class="shot" src="slide2-kits.webp" alt="The eight KITs with their names, styles and tempos">
+</div></section>
+
+<section><div class="wrap split rev">
   <div>
     <h2>Plays any synth, in any Windows VST3 host</h2>
     <p style="margin-top:14px">Drag the MIDI strip straight onto a track: it works everywhere. Or route the plugin's MIDI to Serum, Vital, Sylenth1, Pigments or any VSTi or hardware synth, several at once. The manual shows the routing for each DAW step by step.</p>
@@ -292,7 +330,8 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
       <li>Activate once online, then it works offline.</li>
       <li><b>Free updates within version 4</b>, with an UPDATE badge inside the plugin.</li>
       <li><b>Standalone app</b> included with the VST3.</li>
-      <li>Complete English PDF manual: installation, every feature, per-DAW setup.</li>
+      <li>Complete English PDF manual with a study book: lessons, practice plan and glossary.</li>
+      <li><b>New Year gift:</b> the KITs MIDI Pack, eight kits.</li>
     </ul>
     <a class="btn buy" data-buy href="https://irsoundstudio.gumroad.com/l/jwdmij">Buy on Gumroad</a>
     <p class="small" style="margin-top:14px">Secure checkout by Gumroad: cards and PayPal.</p>
@@ -334,8 +373,11 @@ const faq=[
 ["How do updates work?","When a new version is out, an UPDATE badge appears in the plugin and the new file is waiting in your Gumroad library. Updates within version 4 are free."]];
 document.getElementById('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+const les=[["01-drag-or-play-live","Drag it, or play it live"],["02-first-look","First look"],["03-generate-and-shape","GENERATE and the knobs"],["04-the-editor","The editor"],["05-harmony-and-chords","Harmony and chords"],["06-bass-and-rolls","Bass and rolls"],["07-glide-and-voices","GLIDE and VOICES"],["08-source","SOURCE"],["09-learn","LEARN"],["10-prompt-studio","PROMPT STUDIO"],["11-a-whole-track","A whole track"]];
+const lv=document.getElementById('lv'),ll=document.getElementById('ll');
+les.forEach(([f,t],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<i>${i+1}</i>${t}`;b.setAttribute('aria-current',i===0);b.onclick=()=>{ll.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===b));lv.src=`tut-${f}.mp4`;lv.play().catch(()=>{})};li.append(b);ll.append(li)});
 const v=document.getElementById('hv'),b=document.getElementById('snd');
-v.addEventListener('loadedmetadata',()=>{if(v.currentTime<1)v.currentTime=3.43},{once:true});
+v.addEventListener('loadedmetadata',()=>{if(v.currentTime<1)v.currentTime=2},{once:true});
 b.onclick=()=>{v.muted=!v.muted;b.textContent=v.muted?'Sound on':'Sound off';if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}};
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
 }

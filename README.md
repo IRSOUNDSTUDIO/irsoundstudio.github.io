@@ -25,6 +25,8 @@ Made by **IR Sound Studio**, home of the progressive psytrance act **Invisible R
 - **SOURCE tab:** drop MIDI or audio (WAV, MP3, FLAC, M4A) and conform, harmonize, continue or MATCH IT
 - **PROMPT STUDIO (optional):** describe a part in words, in any language, and get 4 takes at once, without an AI account
 - **83 preview sounds** built in, plus a **standalone app**
+- **Eleven short video lessons** on the website
+- **New Year gift:** the KITs MIDI Pack, eight kits of matching parts
 
 ## Requirements
 
