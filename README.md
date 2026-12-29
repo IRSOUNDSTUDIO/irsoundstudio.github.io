@@ -16,7 +16,7 @@ Made by **IR Sound Studio**, home of the progressive psytrance act **Invisible R
 
 - **6 parts:** Bass, Lead, Arp, Chords, Pad, Counter
 - **23 styles:** Prog Psy, Full-On, Goa, Dark / Forest, Psy-Techno, Techno, Melodic Techno, Prog House, IR DNA, Goa Melodies, Hi-Tech, Zenonesque, Suomi, Psychill, Astral Techno, Organic Prog, Neo Goa, Tech Trance, Ambient, Chill Out, Night Psy, Melodic Psy, Garage
-- **395 presets**, including 17 IR SIGNATURE presets built on the DNA of Invisible Reality's own tracks
+- **Many presets of every kind**, including IR SIGNATURE presets built on the DNA of Invisible Reality's own tracks
 - **A piano-roll editor** with a playhead, copy / cut / paste, every grid step and FIT colours
 - **19 song building structures:** triplets, swing, dotted, half-time, 3/4, 5/4, 6/8, 7/8 and arrangement maps
 - **STYLE DETECT and TRANSFORM TO STYLE:** rewrite any MIDI in any of the 23 styles
