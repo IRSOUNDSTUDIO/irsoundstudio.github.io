@@ -160,9 +160,9 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 
 <div class="stats"><div class="wrap">
   <div><b>6</b><span>parts</span></div>
-  <div><b>20</b><span>styles</span></div>
-  <div><b>225</b><span>presets</span></div>
-  <div><b>71</b><span>preview sounds</span></div>
+  <div><b>23</b><span>styles</span></div>
+  <div><b>395</b><span>presets</span></div>
+  <div><b>83</b><span>preview sounds</span></div>
   <div><b>19</b><span>song structures</span></div>
 </div></div>
 
@@ -206,13 +206,13 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 <section class="alt"><div class="wrap split">
   <div>
     <h2>STYLE DETECT and TRANSFORM TO STYLE</h2>
-    <p style="margin-top:14px">Drop in any MIDI and IR Generator names its style and shows how close it is to each one. One click rewrites it in any of the 20 styles, from Goa to Prog House.</p>
+    <p style="margin-top:14px">Drop in any MIDI and IR Generator names its style and shows how close it is to each one. One click rewrites it in any of the 23 styles, from Goa to Prog House.</p>
     <ul class="ticks">
       <li><b>Sounds like this now</b> marks the closest style.</li>
       <li>Keeps your key while the style's riffs, rolls and tempo take over.</li>
     </ul>
   </div>
-  <img class="shot" src="ui-transform.webp" alt="TRANSFORM TO STYLE list with 20 styles">
+  <img class="shot" src="ui-transform.webp" alt="TRANSFORM TO STYLE list of styles">
 </div></section>
 
 <section id="metronome"><div class="wrap split rev">
@@ -250,8 +250,9 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
     <ul class="ticks">
       <li><b>SOURCE tab:</b> drop MIDI or audio (WAV, AIFF, MP3, M4A, FLAC), convert audio to MIDI, then conform, harmonize, continue or vary it.</li>
       <li><b>MATCH IT</b> writes pads, chords, arps and rolling bass that fit your melody.</li>
-      <li><b>PROMPT STUDIO:</b> describe a riff in words and get 4 variations. Free AI engines by default, your own keys stay encrypted on your PC.</li>
-      <li><b>AI SOURCES:</b> find, TEST and add extra MIDI engines. Only sources that pass a real test can join.</li>
+      <li><b>PROMPT STUDIO:</b> describe a part in words, in any language, and get 4 takes at once, without any AI account.</li>
+      <li><b>AI sources are optional:</b> nothing is connected until you want it. Each one is marked FREE, FREE KEY, FREE TRIAL or PAID, and your keys stay encrypted on your PC.</li>
+      <li><b>LEARN:</b> a button beside every DRAG box teaches that MIDI to the style and part you pick.</li>
     </ul>
   </div>
   <img class="shot" src="ui-source.webp" alt="SOURCE tab with converted MIDI and the tools">
@@ -314,7 +315,7 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 const parts=[["Bass","Rolling KBBB, offbeat and galloping lines"],["Lead","Goa and prog hooks, call and response"],["Arp","16ths, dotted 8ths, pedal and polyrhythm"],["Chords","Stabs, trance gates, sus2 and add9 colours"],["Pad","Long chords for breakdowns"],["Counter","A harmony line that answers the lead"]];
 document.getElementById('parts').innerHTML=parts.map(([b,s])=>`<div class="part"><b>${b}</b><span>${s}</span></div>`).join('');
 
-const gal=[["story","IR Generator 4"],["slide1-editor","The piano-roll editor"],["slide2-structures","Song building structures"],["slide3-style","Style detect and transform"],["slide4-styles","20 styles"],["slide5-anysynth","Plays any synth"],["post-main","IR Generator 4"]];
+const gal=[["story","IR Generator 4"],["slide1-editor","The piano-roll editor"],["slide2-structures","Song building structures"],["slide3-style","Style detect and transform"],["slide1-dna","Pick a track, play its DNA"],["slide2-kits","8 KITs"],["slide3-garage","Garage 2-step"],["slide4-kick","Hear it with the kick"],["slide5-anysynth","Plays any synth"],["post-main","IR Generator 4"]];
 const g=document.getElementById('gal');
 g.innerHTML=gal.map(([f,a])=>`<img src="${f}.webp" alt="${a}">`).join('');
 const step=d=>{const w=g.querySelector('img').getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:'smooth'})};
@@ -329,7 +330,7 @@ const faq=[
 ["How do I activate?","After you buy, Gumroad shows your licence key and e-mails it to you. Click the badge at the top of the plugin, paste the key and press ACTIVATE. It needs the internet once; after that it works offline."],
 ["How many computers can I use?","One key activates IR Generator on up to 3 of your own computers, for example a studio PC and a laptop."],
 ["Can I use the MIDI in my releases?","Yes. The MIDI you make with IR Generator is yours to use in your music, commercially too, with no credit needed."],
-["Do I need AI or an account to use it?","No. GENERATE, RANDOM, the editor and SOURCE run fully inside the plugin. PROMPT STUDIO is optional and uses free AI engines by default."],
+["Do I need AI or an account to use it?","No. GENERATE, RANDOM, the editor and SOURCE run fully inside the plugin. PROMPT STUDIO also writes 4 takes from your words without an account. AI sources are an optional extra that you connect yourself."],
 ["How do updates work?","When a new version is out, an UPDATE badge appears in the plugin and the new file is waiting in your Gumroad library. Updates within version 4 are free."]];
 document.getElementById('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 

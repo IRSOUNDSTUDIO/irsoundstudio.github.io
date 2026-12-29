@@ -15,16 +15,16 @@ Made by **IR Sound Studio**, home of the progressive psytrance act **Invisible R
 ## What it does
 
 - **6 parts:** Bass, Lead, Arp, Chords, Pad, Counter
-- **20 styles:** Prog Psy, Full-On, Goa, Dark / Forest, Psy-Techno, Techno, Melodic Techno, Prog House, IR DNA, Goa Melodies, Hi-Tech, Zenonesque, Suomi, Psychill, Astral Techno, Organic Prog, Neo Goa, Tech Trance, Ambient, Chill Out
-- **225 presets**, including 17 IR SIGNATURE presets built on the DNA of Invisible Reality's own tracks
+- **23 styles:** Prog Psy, Full-On, Goa, Dark / Forest, Psy-Techno, Techno, Melodic Techno, Prog House, IR DNA, Goa Melodies, Hi-Tech, Zenonesque, Suomi, Psychill, Astral Techno, Organic Prog, Neo Goa, Tech Trance, Ambient, Chill Out, Night Psy, Melodic Psy, Garage
+- **395 presets**, including 17 IR SIGNATURE presets built on the DNA of Invisible Reality's own tracks
 - **A piano-roll editor** with a playhead, copy / cut / paste, every grid step and FIT colours
 - **19 song building structures:** triplets, swing, dotted, half-time, 3/4, 5/4, 6/8, 7/8 and arrangement maps
-- **STYLE DETECT and TRANSFORM TO STYLE:** rewrite any MIDI in any of the 20 styles
+- **STYLE DETECT and TRANSFORM TO STYLE:** rewrite any MIDI in any of the 23 styles
 - **A metronome** that follows the style, the grid and the song structure
 - **Plays any synth:** route its MIDI to Serum, Vital, Sylenth1, Pigments or hardware. Your MIDI keyboard plays it too.
 - **SOURCE tab:** drop MIDI or audio (WAV, MP3, FLAC, M4A) and conform, harmonize, continue or MATCH IT
-- **PROMPT STUDIO (optional):** describe a riff in words and get 4 variations
-- **71 preview sounds** built in, plus a **standalone app**
+- **PROMPT STUDIO (optional):** describe a part in words, in any language, and get 4 takes at once, without an AI account
+- **83 preview sounds** built in, plus a **standalone app**
 
 ## Requirements
 
