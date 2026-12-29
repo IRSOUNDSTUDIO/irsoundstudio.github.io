@@ -99,8 +99,9 @@ ul.ticks b{color:#fff}
 .reelrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .phone{border-radius:18px;padding:6px;background:var(--silver);box-shadow:0 30px 60px rgba(0,0,0,.7)}
 .phone video{display:block;border-radius:13px;width:100%;aspect-ratio:16/9;background:#000}
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px}
-.gal img{flex:0 0 min(300px,78%);scroll-snap-align:start;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.gal{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:6px 2px 16px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 min(300px,78%);height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
 .galnav{display:flex;gap:10px}
 .galnav button{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#101820;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:760px){.reelrow{grid-template-columns:minmax(0,1fr)}}
@@ -354,7 +355,7 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-cont
 const parts=[["Bass","Rolling KBBB, offbeat and galloping lines"],["Lead","Goa and prog hooks, call and response"],["Arp","16ths, dotted 8ths, pedal and polyrhythm"],["Chords","Stabs, trance gates, sus2 and add9 colours"],["Pad","Long chords for breakdowns"],["Counter","A harmony line that answers the lead"]];
 document.getElementById('parts').innerHTML=parts.map(([b,s])=>`<div class="part"><b>${b}</b><span>${s}</span></div>`).join('');
 
-const gal=[["story","IR Generator 4"],["slide1-editor","The piano-roll editor"],["slide2-structures","Song building structures"],["slide3-style","Style detect and transform"],["slide1-dna","Pick a track, play its DNA"],["slide2-kits","8 KITs"],["slide3-garage","Garage 2-step"],["slide4-kick","Hear it with the kick"],["slide5-anysynth","Plays any synth"],["post-main","IR Generator 4"]];
+const gal=[["slide1-editor","The piano-roll editor"],["slide2-structures","Song building structures"],["slide3-style","Style detect and transform"],["slide1-dna","Pick a track, play its DNA"],["slide2-kits","8 KITs"],["slide3-garage","Garage 2-step"],["slide4-kick","Hear it with the kick"],["slide5-anysynth","Plays any synth"],["post-main","IR Generator 4"]];
 const g=document.getElementById('gal');
 g.innerHTML=gal.map(([f,a])=>`<img src="${f}.webp" alt="${a}">`).join('');
 const step=d=>{const w=g.querySelector('img').getBoundingClientRect().width+16;g.scrollBy({left:d*w,behavior:'smooth'})};
